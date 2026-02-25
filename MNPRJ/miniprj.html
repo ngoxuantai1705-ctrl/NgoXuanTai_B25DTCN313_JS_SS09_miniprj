@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let names = ["iPhone 15", "Samsung S23", "Oppo Reno", "Xiaomi 13", "Nokia C20"];
+let prices = [1200, 900, 450, 600, 80];
+let stocks = [10, 5, 0, 8, 15];
+
+const displayMenu = () => {
+    return +prompt(`
+---He thobg quan li kho hang ---
+
+1. Loc san pham cao cap 
+2. Kiem dinh trang thai du lieu 
+3. Phan tich gia tri von hoa 
+4. Trien khai chien dich chie khau 
+5. Truy van san pham theo tu khoa
+6. Bao cao tinh trang ton kho
+7. Thoat chuong trinh`);
+};
+//code ham 1
+let luxuryProducts = names.filter((name, index) => {
+    return prices[index] > 500;
+});
+
+console.log(luxuryProducts);
+
+//code ham 2
+let checkStock = stocks.some(stock => stock === 0);
+if (checkStock){
+    console.log("Co san pham la 0");
+} else {
+    console.log("Tat ca van con");
+}
+let checkStock100 = prices.every((stock100) => stock100 > 100);
+if(checkStock100){
+    console.log("Toan bo tren 100")
+}else{
+    console.log("Co cai duoi 100")
+}
+
+let choice;
+const runProgram = () => {
+
+    do {
+        choice = displayMenu();
+
+        switch (choice) {
+            case 1:
+                console.log("Loc san pham cao cap ");
+                luxuryProducts();
+                break;
+            case 2:
+                console.log("Kiem dinh trang thai du lieu");
+                checkStock100();
+                checkStock();
+                break;
+
+            case 3:
+                console.log("Phan tich gia tri von hoa");
+                break;
+
+            case 4:
+                console.log("Trien khai chien dich chiet khau");
+                break;
+
+            case 5:
+                console.log("Truy van san pham theo tu khoa");
+                break;
+
+            case 6:
+                console.log("Bao cao tinh trang ton kho");
+                break;
+
+            case 7:
+                console.log("Thoat chuong trinh");
+                break;
+
+            default:
+                console.log("Lua chon cua banj khong hop le");
+        }
+
+    } while (choice !== 7);
+};
+
+
+runProgram();
+
+
+//code ham 2
+    </script>
+</body>
+</html>
